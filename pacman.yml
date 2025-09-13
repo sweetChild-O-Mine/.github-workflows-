@@ -1,0 +1,19 @@
+name: Generate Pacman Contribution SVG
+
+on:
+  schedule:
+    # Runs every 12 hours
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Generate Contribution SVG
+    steps:
+      - uses: actions/checkout@v3
+      - uses: joshlrogers/gh-action-pacman-contribution-graph@v1.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          user_name: "sweetChild-O-Mine"
+          output_dir: "output" # This is the folder where the SVG will be saved
